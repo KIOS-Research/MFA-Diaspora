@@ -24,7 +24,7 @@ async function fetchJson(path) {
 }
 
 async function start() {
-  const manifest = await fetchJson("/tiles/manifest.json");
+  const manifest = await fetchJson(`${import.meta.env.BASE_URL}manifest.json`);
   const [points, coverage] = await Promise.all([
     fetchJson(manifest.points_url),
     fetchJson(manifest.coverage_url),

@@ -39,4 +39,4 @@ ENTRYPOINT ["python", "/app/build_tiles.py"]
 
 FROM nginx:1.28-alpine AS web
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=frontend /app/dist/ /usr/share/nginx/html/
+COPY --from=frontend /app/dist/ /usr/share/nginx/html/limitedtiles/

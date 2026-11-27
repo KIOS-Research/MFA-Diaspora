@@ -1,0 +1,10 @@
+# Add inside the existing frontend http_front, before default_backend.
+        acl url_limitedtiles path /limitedtiles
+        acl url_limitedtiles path_beg /limitedtiles/
+        use_backend limitedtiles if url_limitedtiles
+
+# Add at the top level with your other backends.
+backend limitedtiles
+        option httpchk GET /limitedtiles/manifest.json
+        http-check expect status 200
+        server limitedtiles_nginx 127.0.0.1:9014 check
