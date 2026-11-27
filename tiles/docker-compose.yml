@@ -1,0 +1,41 @@
+services:
+  builder:
+    build:
+      context: .
+      target: builder
+    init: true
+    shm_size: 256m
+    environment:
+      SOURCE_ARCHIVE: "${SOURCE_ARCHIVE:-}"
+      RADIUS_M: "${RADIUS_M:-500}"
+      WORLD_MIN_ZOOM: "${WORLD_MIN_ZOOM:-0}"
+      WORLD_MAX_ZOOM: "${WORLD_MAX_ZOOM:-1}"
+      SITE_MIN_ZOOM: "${SITE_MIN_ZOOM:-13}"
+      SITE_MAX_ZOOM: "${SITE_MAX_ZOOM:-}"
+      PNG_SITE_MIN_ZOOM: "${PNG_SITE_MIN_ZOOM:-16}"
+      PNG_SITE_MAX_ZOOM: "${PNG_SITE_MAX_ZOOM:-19}"
+      DOWNLOAD_THREADS: "${DOWNLOAD_THREADS:-3}"
+      REFRESH_ON_START: "${REFRESH_ON_START:-true}"
+    volumes:
+      - "${INPUT_DIRECTORY:-./input}:/input:ro,z"
+      - "${TILE_DIRECTORY:-./tile-data}:/data:z"
+    restart: "no"
+
+  nginx:
+    build:
+      context: .
+      target: web
+    depends_on:
+      builder:
+        condition: service_completed_successfully
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:80"
+    volumes:
+      - "${TILE_DIRECTORY:-./tile-data}:/data:ro,z"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/tiles/manifest.json"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3

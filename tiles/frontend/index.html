@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f5f2">
+    <title>Site Maps</title>
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="sidebar" aria-label="Site navigation">
+        <header>
+          <h1>Site Maps</h1>
+          <p id="summary" class="summary" role="status">Loading coverage…</p>
+        </header>
+        <button id="overview" class="overview" type="button" disabled>World overview</button>
+        <div class="finder">
+          <label for="site-search">Find a site</label>
+          <input id="site-search" type="search" placeholder="Search by name or ID" disabled>
+        </div>
+        <ul id="sites" class="sites" aria-label="Sites"></ul>
+      </aside>
+      <section id="map" aria-label="Site basemap"></section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #152d2a;
+  background: #f5f6f1;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 310px) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 22px 16px;
+  overflow: hidden;
+  border-right: 1px solid #d9e0d8;
+  background: #f5f6f1;
+}
+
+h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.045em; }
+.summary { color: #516662; margin: 4px 0 0; font-size: 0.88rem; }
+.finder { display: grid; gap: 6px; }
+.finder label { font-size: 0.82rem; font-weight: 650; }
+
+input, button {
+  min-height: 40px;
+  border-radius: 7px;
+  border: 1px solid #ccd8d0;
+  background: white;
+  color: inherit;
+}
+
+input { padding: 8px 10px; width: 100%; }
+button { cursor: pointer; text-align: left; padding: 8px 11px; }
+button:focus-visible, input:focus-visible { outline: 2px solid #00776f; outline-offset: 2px; }
+button:hover:not(:disabled) { background: #e7f3ed; }
+button[aria-pressed="true"] { border-color: #00776f; background: #e1f0e8; font-weight: 650; }
+button:disabled { cursor: default; color: #62746e; background: #e9ede7; }
+
+.sites { margin: 0; padding: 2px; list-style: none; overflow: auto; min-height: 0; }
+.sites li + li { margin-top: 5px; }
+.sites button { width: 100%; overflow-wrap: anywhere; }
+.empty { color: #516662; font-size: 0.87rem; padding: 8px 2px; }
+#map { height: 100%; min-height: 0; background: #abcbd9; }
+
+@media (max-width: 620px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: minmax(160px, 34vh) minmax(0, 1fr); }
+  .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 12px 14px 8px;
+    border-right: 0;
+    border-bottom: 1px solid #d9e0d8;
+  }
+  .sidebar header { grid-column: 1; }
+  .overview { grid-column: 2; grid-row: 1; align-self: start; }
+  .finder, .sites { grid-column: 1 / -1; }
+  h1 { font-size: 1.25rem; }
+}
